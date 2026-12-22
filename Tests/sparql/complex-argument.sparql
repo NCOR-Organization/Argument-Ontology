@@ -1,0 +1,17 @@
+# A complex argument has an argument as a proper part. Other parts are permitted.
+PREFIX argo: <http://www.github/argumentsontology/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?class WHERE {
+  VALUES ?class { <http://www.github/argumentsontology#complexargument> }
+  FILTER (
+    NOT EXISTS {
+      ?class a owl:Class ; rdfs:subClassOf argo:argument, [
+        a owl:Restriction ; owl:onProperty argo:hasProperContinuantPart ;
+        owl:someValuesFrom argo:argument ] .
+    } || EXISTS {
+      ?class rdfs:subClassOf [ owl:onProperty argo:hasProperContinuantPart ;
+                               owl:allValuesFrom argo:argument ] .
+    }
+  )
+}

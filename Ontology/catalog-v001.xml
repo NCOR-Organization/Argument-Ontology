@@ -1,5 +1,15 @@
-<?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">
-    <uri id="Imports Wizard Entry" name="https://www.commoncoreontologies.org/2024-11-06/CommonCoreOntologiesMerged" uri="file:/Users/alecsculley/Documents/GitHub/CommonCoreOntologies/src/cco-merged/CommonCoreOntologiesMerged.ttl"/>
-    <group id="Folder Repository, directory=, recursive=true, Auto-Update=true, version=2" prefer="public" xml:base=""/>
+<?xml version="1.0" encoding="UTF-8"?>
+<catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog" prefer="public">
+    <uri name="https://www.commoncoreontologies.org/EventOntology" uri="imports/cco-2.2/EventOntology.ttl"/>
+    <uri name="https://www.commoncoreontologies.org/2026-08-13/EventOntology" uri="imports/cco-2.2/EventOntology.ttl"/>
+    <uri name="https://www.commoncoreontologies.org/InformationEntityOntology" uri="imports/cco-2.2/InformationEntityOntology.ttl"/>
+    <uri name="https://www.commoncoreontologies.org/2026-08-13/InformationEntityOntology" uri="imports/cco-2.2/InformationEntityOntology.ttl"/>
+    <uri name="https://www.commoncoreontologies.org/GeospatialOntology" uri="imports/cco-2.2/GeospatialOntology.ttl"/>
+    <uri name="https://www.commoncoreontologies.org/2026-08-13/GeospatialOntology" uri="imports/cco-2.2/GeospatialOntology.ttl"/>
+    <uri name="https://www.commoncoreontologies.org/TimeOntology" uri="imports/cco-2.2/TimeOntology.ttl"/>
+    <uri name="https://www.commoncoreontologies.org/2026-08-13/TimeOntology" uri="imports/cco-2.2/TimeOntology.ttl"/>
+    <uri name="https://www.commoncoreontologies.org/ExtendedRelationOntology" uri="imports/cco-2.2/ExtendedRelationOntology.ttl"/>
+    <uri name="https://www.commoncoreontologies.org/2026-08-13/ExtendedRelationOntology" uri="imports/cco-2.2/ExtendedRelationOntology.ttl"/>
+    <uri name="http://purl.obolibrary.org/obo/bfo.owl" uri="imports/cco-2.2/bfo-core.ttl"/>
+    <uri name="http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl" uri="imports/cco-2.2/bfo-core.ttl"/>
 </catalog>

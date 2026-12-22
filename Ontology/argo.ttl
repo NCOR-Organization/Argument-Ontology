@@ -9,7 +9,8 @@
 @base <http://www.github/argumentsontology/> .
 
 <http://www.github/argumentsontology/> rdf:type owl:Ontology ;
-                                        owl:imports <http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl> ;
+                                        owl:imports <http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl> ,
+                                                    <https://www.commoncoreontologies.org/2026-08-13/EventOntology> ;
                                         <http://purl.org/dc/elements/1.1/contributor> "John Beverley, J. Neil Otte, Francesco Franda, Yonatan Schrieber, Brian Donohue and Alec Sculley"@en ;
                                         owl:versionInfo "Arguments Ontology (ArgO) v.4 -- development release"@en ;
                                         <http://www.w3.org/2004/02/skos/core#scopeNote> "ArgO: An Arguments Ontology is a small ontology created to facilitate the representation of arguments and their components: premises, conclusions, subconclusions, and suppositions."@en .
@@ -50,7 +51,6 @@
 :conclusionIn rdf:type owl:ObjectProperty ;
               rdfs:subPropertyOf <http://purl.obolibrary.org/obo/BFO_0000176> ;
               owl:inverseOf :hasConclusion ;
-              rdf:type owl:FunctionalProperty ;
               rdfs:domain :sentencecontent ;
               rdfs:range :argument ;
               rdfs:label "conclusion in"@en ;
@@ -66,6 +66,7 @@
 
 ###  http://www.github/argumentsontology/creates
 :creates rdf:type owl:ObjectProperty ;
+         rdfs:subPropertyOf <https://www.commoncoreontologies.org/ont00001986> ;
          owl:inverseOf :iscreatedby ;
          rdfs:domain :actofargumentcreation ;
          rdfs:range :argument ;
@@ -157,6 +158,7 @@
 :iscreatedby rdf:type owl:ObjectProperty ,
                       owl:AsymmetricProperty ,
                       owl:IrreflexiveProperty ;
+             rdfs:subPropertyOf <https://www.commoncoreontologies.org/ont00001816> ;
              rdfs:domain :argument ;
              rdfs:range :actofargumentcreation ;
              rdfs:label "is created by"@en ;
@@ -236,7 +238,7 @@ within the argument."""@en .
                                                                         owl:someValuesFrom :argument
                                                                       ] ;
                                                       rdfs:label "complex argument"@en ;
-                                                      <http://www.w3.org/2004/02/skos/core#definition> "An argument with at least one argument as a proper continuant part, and which has only arguments as continuant parts."@en .
+                                                      <http://www.w3.org/2004/02/skos/core#definition> "An argument that has at least one other argument as a proper continuant part."@en .
 
 
 ###  http://www.github/argumentsontology/actofaccepting
@@ -318,7 +320,7 @@ false based on evidence and within rationality constraints."""@en .
 
 ###  http://www.github/argumentsontology/expression
 :expression rdf:type owl:Class ;
-            rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000019> ;
+            rdfs:subClassOf <https://www.commoncoreontologies.org/ont00000314> ;
             rdfs:label "expression"@en ;
             <http://www.w3.org/2004/02/skos/core#definition> """A quality consisting of patterns of character shapes given conventional lin-
 guistic meaning."""@en .
@@ -326,7 +328,7 @@ guistic meaning."""@en .
 
 ###  http://www.github/argumentsontology/languageact
 :languageact rdf:type owl:Class ;
-             rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000015> ;
+             rdfs:subClassOf <https://www.commoncoreontologies.org/ont00000005> ;
              rdfs:comment "Note: Language acts include speech acts and document acts, and are a subclass of the broader class of social acts (see Reinach on social acts)"@en ;
              rdfs:label "language act"@en ;
              <http://www.w3.org/2004/02/skos/core#definition> "A process involving the intentional use of language."@en .
@@ -351,7 +353,7 @@ guistic meaning."""@en .
                  rdfs:subClassOf <https://www.commoncoreontologies.org/ont00000958> ;
                  rdfs:comment "Editor's note: Logicians usually speak of 'propositions' as reasons, premises, conclusions, and the like. For this purpose, we use the term 'statement' for reasons explained in 'ArgO: an arguments ontology 2018'. However, in an effort to remain open to other logics that have argument parts that do not consist solely of propositions, we use the term 'sentence content' as our broader category, which is designed also to represent the content of meaningful sentences that do not express propositions, such as imperatives and interrogatives. The definition is also designed to leave open whether or not a sentence content is conveyed in a form other than a sentence in a language, for instance, a stop sign."@en ;
                  rdfs:label "sentence content"@en ;
-                 <http://www.w3.org/2004/02/skos/core#definition> "An information content entity representing the propositional meaning of a sentence."@en ;
+                 <http://www.w3.org/2004/02/skos/core#definition> "An information content entity that expresses the meaning of a sentence."@en ;
                  <http://www.w3.org/2004/02/skos/core#example> "\"2+2 =5\""@en ,
                                                                "\"Close the door!\""@en ,
                                                                "\"Is the present King of France bald?\""@en ,
@@ -380,14 +382,6 @@ guistic meaning."""@en .
              rdfs:subClassOf :sentencecontent ;
              rdfs:label "supposition"@en ;
              <http://www.w3.org/2004/02/skos/core#definition> "A sentence content that is accepted input to an act of inferring."@en .
-
-
-###  https://www.commoncoreontologies.org/ont00000958
-<https://www.commoncoreontologies.org/ont00000958> rdf:type owl:Class ;
-                                                   rdfs:subClassOf <http://purl.obolibrary.org/obo/BFO_0000031> ;
-                                                   rdfs:label "Information Content Entity"@en ;
-                                                   <http://www.w3.org/2004/02/skos/core#altLabel> "ICE"@en ;
-                                                   <http://www.w3.org/2004/02/skos/core#definition> "A Generically Dependent Continuant that generically depends on some Information Bearing Entity and stands in relation of aboutness to some Entity."@en .
 
 
 #################################################################
