@@ -1,0 +1,14 @@
+# Preserve one conclusion per argument. The qualifier is Sentence Content.
+PREFIX argo: <http://www.github/argumentsontology/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?class WHERE {
+  VALUES ?class { argo:argument }
+  FILTER NOT EXISTS {
+    ?class rdfs:subClassOf [ a owl:Restriction ; owl:onProperty argo:hasConclusion ;
+      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+      owl:onClass argo:sentencecontent ] .
+    argo:hasConclusion rdfs:range argo:sentencecontent .
+  }
+}
