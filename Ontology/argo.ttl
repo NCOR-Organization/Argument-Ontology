@@ -1,14 +1,12 @@
-@prefix : <http://www.github/argumentsontology/> .
+@prefix argo: <https://ncor-network.org/argo/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xml: <http://www.w3.org/XML/1998/namespace> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix test: <http://github.org/test#> .
-@prefix argumentsontology: <http://www.github/argO/2016/9/argumentsontology#> .
-@base <http://www.github/argumentsontology/> .
+@base <https://ncor-network.org/argo/> .
 
-<http://www.github/argumentsontology/> rdf:type owl:Ontology ;
+<https://ncor-network.org/argo/> rdf:type owl:Ontology ;
                                         owl:imports <http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl> ,
                                                     <https://www.commoncoreontologies.org/2026-08-13/EventOntology> ;
                                         <http://purl.org/dc/elements/1.1/contributor> "John Beverley, J. Neil Otte, Francesco Franda, Yonatan Schrieber, Brian Donohue and Alec Sculley"@en ;
@@ -19,8 +17,8 @@
 #    Annotation properties
 #################################################################
 
-###  http://www.github/argumentsontology/example
-:example rdf:type owl:AnnotationProperty .
+###  https://ncor-network.org/argo/ARG_00000039
+argo:ARG_00000039 rdf:type owl:AnnotationProperty .
 
 
 ###  http://www.w3.org/2004/02/skos/core#altLabel
@@ -47,146 +45,146 @@
 <http://purl.obolibrary.org/obo/BFO_0000178> rdf:type owl:ObjectProperty .
 
 
-###  http://www.github/argumentsontology/conclusionIn
-:conclusionIn rdf:type owl:ObjectProperty ;
+###  https://ncor-network.org/argo/ARG_00000022  (conclusion in)
+argo:ARG_00000022 rdf:type owl:ObjectProperty ;
               rdfs:subPropertyOf <http://purl.obolibrary.org/obo/BFO_0000176> ;
-              owl:inverseOf :hasConclusion ;
-              rdfs:domain :sentencecontent ;
-              rdfs:range :argument ;
+              owl:inverseOf argo:ARG_00000021 ;
+              rdfs:domain argo:ARG_00000003 ;
+              rdfs:range argo:ARG_00000001 ;
               rdfs:label "conclusion in"@en ;
               <http://www.w3.org/2004/02/skos/core#definition> "A relation between a sentence content and an argument, where the sentence content is either affirmed or accepted and is the output of an act of inferring within the argument."@en .
 
 
-###  http://www.github/argumentsontology/contradicts
-:contradicts rdf:type owl:ObjectProperty ;
-             rdfs:subPropertyOf :opposes ;
-             owl:inverseOf :isContradictedBy ;
+###  https://ncor-network.org/argo/ARG_00000033  (contradicts)
+argo:ARG_00000033 rdf:type owl:ObjectProperty ;
+             rdfs:subPropertyOf argo:ARG_00000031 ;
+             owl:inverseOf argo:ARG_00000034 ;
              rdfs:label "contradicts"@en .
 
 
-###  http://www.github/argumentsontology/creates
-:creates rdf:type owl:ObjectProperty ;
+###  https://ncor-network.org/argo/ARG_00000027  (creates)
+argo:ARG_00000027 rdf:type owl:ObjectProperty ;
          rdfs:subPropertyOf <https://www.commoncoreontologies.org/ont00001986> ;
-         owl:inverseOf :iscreatedby ;
-         rdfs:domain :actofargumentcreation ;
-         rdfs:range :argument ;
+         owl:inverseOf argo:ARG_00000028 ;
+         rdfs:domain argo:ARG_00000015 ;
+         rdfs:range argo:ARG_00000001 ;
          rdfs:label "creates"@en ;
          <http://www.w3.org/2004/02/skos/core#definition> "x creates y iff y is created by x."@en .
 
 
-###  http://www.github/argumentsontology/hasConclusion
-:hasConclusion rdf:type owl:ObjectProperty ;
+###  https://ncor-network.org/argo/ARG_00000021  (has conclusion)
+argo:ARG_00000021 rdf:type owl:ObjectProperty ;
                rdfs:subPropertyOf <http://purl.obolibrary.org/obo/BFO_0000178> ;
-               rdfs:domain :argument ;
-               rdfs:range :sentencecontent ;
+               rdfs:domain argo:ARG_00000001 ;
+               rdfs:range argo:ARG_00000003 ;
                rdfs:label "has conclusion"@en ;
                <http://www.w3.org/2004/02/skos/core#definition> "x has conclusion y iff y is conclusion in x."@en .
 
 
-###  http://www.github/argumentsontology/hasPremise
-:hasPremise rdf:type owl:ObjectProperty ;
+###  https://ncor-network.org/argo/ARG_00000017  (has premise)
+argo:ARG_00000017 rdf:type owl:ObjectProperty ;
             rdfs:subPropertyOf <http://purl.obolibrary.org/obo/BFO_0000178> ;
-            owl:inverseOf :premiseIn ;
-            rdfs:domain :argument ;
-            rdfs:range :sentencecontent ;
+            owl:inverseOf argo:ARG_00000018 ;
+            rdfs:domain argo:ARG_00000001 ;
+            rdfs:range argo:ARG_00000003 ;
             rdfs:label "has premise"@en ;
             <http://www.w3.org/2004/02/skos/core#definition> "x has premise y iff y is premise in x."@en .
 
 
-###  http://www.github/argumentsontology/hasProperContinuantPart
-:hasProperContinuantPart rdf:type owl:ObjectProperty ;
+###  https://ncor-network.org/argo/ARG_00000025  (has proper continuant part)
+argo:ARG_00000025 rdf:type owl:ObjectProperty ;
                          rdfs:subPropertyOf <http://purl.obolibrary.org/obo/BFO_0000178> ;
-                         owl:inverseOf :properContinuantPartOf ;
+                         owl:inverseOf argo:ARG_00000026 ;
                          rdfs:domain <http://purl.obolibrary.org/obo/BFO_0000002> ;
                          rdfs:range <http://purl.obolibrary.org/obo/BFO_0000002> ;
                          rdfs:label "has proper continuant part"@en .
 
 
-###  http://www.github/argumentsontology/hasSubconclusion
-:hasSubconclusion rdf:type owl:ObjectProperty ;
+###  https://ncor-network.org/argo/ARG_00000023  (has subconclusion)
+argo:ARG_00000023 rdf:type owl:ObjectProperty ;
                   rdfs:subPropertyOf <http://purl.obolibrary.org/obo/BFO_0000178> ;
-                  owl:inverseOf :subconclusionIn ;
-                  rdfs:domain <http://www.github/argumentsontology#complexargument> ;
-                  rdfs:range :sentencecontent ;
+                  owl:inverseOf argo:ARG_00000024 ;
+                  rdfs:domain argo:ARG_00000002 ;
+                  rdfs:range argo:ARG_00000003 ;
                   rdfs:label "has subconclusion"@en ;
                   <http://www.w3.org/2004/02/skos/core#definition> "x has subconclusion y iff y is subconclusion in x."@en .
 
 
-###  http://www.github/argumentsontology/hasSupposition
-:hasSupposition rdf:type owl:ObjectProperty ;
+###  https://ncor-network.org/argo/ARG_00000019  (has supposition)
+argo:ARG_00000019 rdf:type owl:ObjectProperty ;
                 rdfs:subPropertyOf <http://purl.obolibrary.org/obo/BFO_0000178> ;
-                owl:inverseOf :suppositionIn ;
-                rdfs:domain :argument ;
-                rdfs:range :sentencecontent ;
+                owl:inverseOf argo:ARG_00000020 ;
+                rdfs:domain argo:ARG_00000001 ;
+                rdfs:range argo:ARG_00000003 ;
                 rdfs:label "has supposition"@en ;
                 <http://www.w3.org/2004/02/skos/core#definition> "x has supposition y iff x is an argument, y is a sentence content, z is an act of inferring, x has continuant part y,  y is accepted but not affirmed, y is input of z, z provides support or justification for the conclusion of x."@en .
 
 
-###  http://www.github/argumentsontology/isContradictedBy
-:isContradictedBy rdf:type owl:ObjectProperty ;
-                  rdfs:subPropertyOf :isOpposedBy ;
+###  https://ncor-network.org/argo/ARG_00000034  (is contradicted by)
+argo:ARG_00000034 rdf:type owl:ObjectProperty ;
+                  rdfs:subPropertyOf argo:ARG_00000032 ;
                   rdfs:label "is contradicted by"@en .
 
 
-###  http://www.github/argumentsontology/isNegatedBy
-:isNegatedBy rdf:type owl:ObjectProperty ;
-             rdfs:subPropertyOf :isOpposedBy ;
-             owl:inverseOf :negates ;
+###  https://ncor-network.org/argo/ARG_00000036  (is negated by)
+argo:ARG_00000036 rdf:type owl:ObjectProperty ;
+             rdfs:subPropertyOf argo:ARG_00000032 ;
+             owl:inverseOf argo:ARG_00000035 ;
              rdfs:label "is negated by"@en .
 
 
-###  http://www.github/argumentsontology/isOpposedBy
-:isOpposedBy rdf:type owl:ObjectProperty ;
-             owl:inverseOf :opposes ;
+###  https://ncor-network.org/argo/ARG_00000032  (is opposed by)
+argo:ARG_00000032 rdf:type owl:ObjectProperty ;
+             owl:inverseOf argo:ARG_00000031 ;
              rdfs:label "is opposed by"@en .
 
 
-###  http://www.github/argumentsontology/isSupportedBy
-:isSupportedBy rdf:type owl:ObjectProperty ;
-               owl:inverseOf :supports ;
+###  https://ncor-network.org/argo/ARG_00000030  (is supported by)
+argo:ARG_00000030 rdf:type owl:ObjectProperty ;
+               owl:inverseOf argo:ARG_00000029 ;
                rdfs:label "is supported by"@en .
 
 
-###  http://www.github/argumentsontology/isUnderminedBy
-:isUnderminedBy rdf:type owl:ObjectProperty ;
-                rdfs:subPropertyOf :isOpposedBy ;
-                owl:inverseOf :undermines ;
+###  https://ncor-network.org/argo/ARG_00000038  (is undermined by)
+argo:ARG_00000038 rdf:type owl:ObjectProperty ;
+                rdfs:subPropertyOf argo:ARG_00000032 ;
+                owl:inverseOf argo:ARG_00000037 ;
                 rdfs:label "is undermined by"@en .
 
 
-###  http://www.github/argumentsontology/iscreatedby
-:iscreatedby rdf:type owl:ObjectProperty ,
+###  https://ncor-network.org/argo/ARG_00000028  (is created by)
+argo:ARG_00000028 rdf:type owl:ObjectProperty ,
                       owl:AsymmetricProperty ,
                       owl:IrreflexiveProperty ;
              rdfs:subPropertyOf <https://www.commoncoreontologies.org/ont00001816> ;
-             rdfs:domain :argument ;
-             rdfs:range :actofargumentcreation ;
+             rdfs:domain argo:ARG_00000001 ;
+             rdfs:range argo:ARG_00000015 ;
              rdfs:label "is created by"@en ;
              <http://www.w3.org/2004/02/skos/core#definition> "A relation linking an argument to the act of argument creation that produced it."@en .
 
 
-###  http://www.github/argumentsontology/negates
-:negates rdf:type owl:ObjectProperty ;
-         rdfs:subPropertyOf :opposes ;
+###  https://ncor-network.org/argo/ARG_00000035  (negates)
+argo:ARG_00000035 rdf:type owl:ObjectProperty ;
+         rdfs:subPropertyOf argo:ARG_00000031 ;
          rdfs:label "negates"@en .
 
 
-###  http://www.github/argumentsontology/opposes
-:opposes rdf:type owl:ObjectProperty ;
+###  https://ncor-network.org/argo/ARG_00000031  (opposes)
+argo:ARG_00000031 rdf:type owl:ObjectProperty ;
          rdfs:label "opposes"@en .
 
 
-###  http://www.github/argumentsontology/premiseIn
-:premiseIn rdf:type owl:ObjectProperty ;
+###  https://ncor-network.org/argo/ARG_00000018  (premise in)
+argo:ARG_00000018 rdf:type owl:ObjectProperty ;
            rdfs:subPropertyOf <http://purl.obolibrary.org/obo/BFO_0000176> ;
-           rdfs:domain :sentencecontent ;
-           rdfs:range :argument ;
+           rdfs:domain argo:ARG_00000003 ;
+           rdfs:range argo:ARG_00000001 ;
            rdfs:label "premise in"@en ;
            <http://www.w3.org/2004/02/skos/core#definition> "A relation between a sentence content and an argument, where the sentence content is affirmed and serves as input to an act of inferring within the argument."@en .
 
 
-###  http://www.github/argumentsontology/properContinuantPartOf
-:properContinuantPartOf rdf:type owl:ObjectProperty ;
+###  https://ncor-network.org/argo/ARG_00000026  (proper continuant part of)
+argo:ARG_00000026 rdf:type owl:ObjectProperty ;
                         rdfs:subPropertyOf <http://purl.obolibrary.org/obo/BFO_0000176> ;
                         rdf:type owl:TransitiveProperty ;
                         rdfs:domain <http://purl.obolibrary.org/obo/BFO_0000002> ;
@@ -195,34 +193,34 @@
                         <http://www.w3.org/2004/02/skos/core#definition> "X proper continuant part of Y iff Y has proper continuant part X."@en .
 
 
-###  http://www.github/argumentsontology/subconclusionIn
-:subconclusionIn rdf:type owl:ObjectProperty ;
+###  https://ncor-network.org/argo/ARG_00000024  (subconclusion in)
+argo:ARG_00000024 rdf:type owl:ObjectProperty ;
                  rdfs:subPropertyOf <http://purl.obolibrary.org/obo/BFO_0000176> ;
-                 rdfs:domain :sentencecontent ;
-                 rdfs:range <http://www.github/argumentsontology#complexargument> ;
+                 rdfs:domain argo:ARG_00000003 ;
+                 rdfs:range argo:ARG_00000002 ;
                  rdfs:label "subconclusion in"@en ;
                  <http://www.w3.org/2004/02/skos/core#definition> "A relation between a sentence content and a complex argument, where the sentence content is both the output of an act of inferring in one argument and input to an act of inferring in another argument, both of which are continuant parts of the complex argument."@en .
 
 
-###  http://www.github/argumentsontology/supports
-:supports rdf:type owl:ObjectProperty ;
+###  https://ncor-network.org/argo/ARG_00000029  (supports)
+argo:ARG_00000029 rdf:type owl:ObjectProperty ;
           rdfs:label "supports"@en .
 
 
-###  http://www.github/argumentsontology/suppositionIn
-:suppositionIn rdf:type owl:ObjectProperty ;
+###  https://ncor-network.org/argo/ARG_00000020  (supposition in)
+argo:ARG_00000020 rdf:type owl:ObjectProperty ;
                rdfs:subPropertyOf <http://purl.obolibrary.org/obo/BFO_0000176> ;
-               rdfs:domain :sentencecontent ;
-               rdfs:range :argument ;
+               rdfs:domain argo:ARG_00000003 ;
+               rdfs:range argo:ARG_00000001 ;
                rdfs:label "supposition in"@en ;
                <http://www.w3.org/2004/02/skos/core#definition> """A relation between a sentence content and an argument, where the sentence
 content is accepted but not affirmed and serves as input to an act of inferring
 within the argument."""@en .
 
 
-###  http://www.github/argumentsontology/undermines
-:undermines rdf:type owl:ObjectProperty ;
-            rdfs:subPropertyOf :opposes ;
+###  https://ncor-network.org/argo/ARG_00000037  (undermines)
+argo:ARG_00000037 rdf:type owl:ObjectProperty ;
+            rdfs:subPropertyOf argo:ARG_00000031 ;
             rdfs:label "undermines"@en .
 
 
@@ -230,80 +228,80 @@ within the argument."""@en .
 #    Classes
 #################################################################
 
-###  http://www.github/argumentsontology#complexargument
-<http://www.github/argumentsontology#complexargument> rdf:type owl:Class ;
-                                                      rdfs:subClassOf :argument ,
+###  https://ncor-network.org/argo/ARG_00000002  (complex argument)
+argo:ARG_00000002 rdf:type owl:Class ;
+                                                      rdfs:subClassOf argo:ARG_00000001 ,
                                                                       [ rdf:type owl:Restriction ;
-                                                                        owl:onProperty :hasProperContinuantPart ;
-                                                                        owl:someValuesFrom :argument
+                                                                        owl:onProperty argo:ARG_00000025 ;
+                                                                        owl:someValuesFrom argo:ARG_00000001
                                                                       ] ;
                                                       rdfs:label "complex argument"@en ;
                                                       <http://www.w3.org/2004/02/skos/core#definition> "An argument that has at least one other argument as a proper continuant part."@en .
 
 
-###  http://www.github/argumentsontology/actofaccepting
-:actofaccepting rdf:type owl:Class ;
-                rdfs:subClassOf :languageact ;
+###  https://ncor-network.org/argo/ARG_00000012  (act of accepting)
+argo:ARG_00000012 rdf:type owl:Class ;
+                rdfs:subClassOf argo:ARG_00000011 ;
                 rdfs:label "act of accepting"@en ;
                 <http://www.w3.org/2004/02/skos/core#altLabel> "supposing"@en ;
                 <http://www.w3.org/2004/02/skos/core#definition> """A language act in which an agent entertains a sentence content as true or false,
 regardless of belief, evidence, or rationality constraints."""@en .
 
 
-###  http://www.github/argumentsontology/actofaffirming
-:actofaffirming rdf:type owl:Class ;
-                rdfs:subClassOf :languageact ;
+###  https://ncor-network.org/argo/ARG_00000013  (act of affirming)
+argo:ARG_00000013 rdf:type owl:Class ;
+                rdfs:subClassOf argo:ARG_00000011 ;
                 rdfs:label "act of affirming"@en ;
                 <http://www.w3.org/2004/02/skos/core#definition> """A language act in which an agent believes a sentence content is either true or
 false based on evidence and within rationality constraints."""@en .
 
 
-###  http://www.github/argumentsontology/actofarguing
-:actofarguing rdf:type owl:Class ;
-              rdfs:subClassOf :languageact ;
+###  https://ncor-network.org/argo/ARG_00000016  (act of arguing)
+argo:ARG_00000016 rdf:type owl:Class ;
+              rdfs:subClassOf argo:ARG_00000011 ;
               rdfs:comment "Note: \"Act of Arguing\" differs from \"Act of Argument Creation\" in two respects: first, one can argue for some conclusion without creating an argument (e.g. by merely reusing an available argument); secondly, one can create an argument in an act of argument creation without any intention of convincing others of the truth of the conclusion. Therefore, 'act of arguing' is synonymous with 'trying to convince someone on the basis of reasons', whereas 'act of argument creation' explicitly involves coming up with an argument."@en ;
               rdfs:label "act of arguing"@en ;
               <http://www.w3.org/2004/02/skos/core#definition> "A language act wherein an agent presents reasons in support of a conclusion."@en .
 
 
-###  http://www.github/argumentsontology/actofargumentcreation
-:actofargumentcreation rdf:type owl:Class ;
-                       rdfs:subClassOf :languageact ;
+###  https://ncor-network.org/argo/ARG_00000015  (act of argument creation)
+argo:ARG_00000015 rdf:type owl:Class ;
+                       rdfs:subClassOf argo:ARG_00000011 ;
                        rdfs:label "act of argument creation"@en ;
                        <http://www.w3.org/2004/02/skos/core#definition> "A language act that results in the creation of an argument."@en .
 
 
-###  http://www.github/argumentsontology/actofinferring
-:actofinferring rdf:type owl:Class ;
-                rdfs:subClassOf :languageact ;
+###  https://ncor-network.org/argo/ARG_00000014  (act of inferring)
+argo:ARG_00000014 rdf:type owl:Class ;
+                rdfs:subClassOf argo:ARG_00000011 ;
                 rdfs:comment "Note: Act of Inferring should be defined as something like \"A language act in which an agent indicates a relation between sentence contents such that some set of sentence contents provide reasons for holding another sentence content, as entailment, support, or justification.\""@en ;
                 rdfs:label "act of inferring"@en ;
                 <http://www.w3.org/2004/02/skos/core#altLabel> "inferring"@en ;
                 <http://www.w3.org/2004/02/skos/core#definition> "A language act where a conclusion is drawn from one or more premises or suppositions."@en .
 
 
-###  http://www.github/argumentsontology/argument
-:argument rdf:type owl:Class ;
+###  https://ncor-network.org/argo/ARG_00000001  (argument)
+argo:ARG_00000001 rdf:type owl:Class ;
           rdfs:subClassOf <https://www.commoncoreontologies.org/ont00000958> ,
                           [ rdf:type owl:Class ;
                             owl:unionOf ( [ rdf:type owl:Restriction ;
-                                            owl:onProperty :hasPremise ;
-                                            owl:someValuesFrom :sentencecontent
+                                            owl:onProperty argo:ARG_00000017 ;
+                                            owl:someValuesFrom argo:ARG_00000003
                                           ]
                                           [ rdf:type owl:Restriction ;
-                                            owl:onProperty :hasSupposition ;
-                                            owl:someValuesFrom :sentencecontent
+                                            owl:onProperty argo:ARG_00000019 ;
+                                            owl:someValuesFrom argo:ARG_00000003
                                           ]
                                         )
                           ] ,
                           [ rdf:type owl:Restriction ;
-                            owl:onProperty :iscreatedby ;
-                            owl:someValuesFrom :actofargumentcreation
+                            owl:onProperty argo:ARG_00000028 ;
+                            owl:someValuesFrom argo:ARG_00000015
                           ] ,
                           [ rdf:type owl:Restriction ;
-                            owl:onProperty :hasConclusion ;
+                            owl:onProperty argo:ARG_00000021 ;
                             owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
-                            owl:onClass :sentencecontent
+                            owl:onClass argo:ARG_00000003
                           ] ;
           rdfs:comment "Note: A single sentence content may form an argument, but it would need to bear both a 'has premise' and 'has conclusion' relation to the argument."@en ;
           rdfs:label "argument"@en ;
@@ -311,45 +309,45 @@ false based on evidence and within rationality constraints."""@en .
           <http://www.w3.org/2004/02/skos/core#example> "All men are mortal. Socrates is a man. Therefore, Socrates is mortal."@en .
 
 
-###  http://www.github/argumentsontology/conclusion
-:conclusion rdf:type owl:Class ;
-            rdfs:subClassOf :sentencecontent ;
+###  https://ncor-network.org/argo/ARG_00000007  (conclusion)
+argo:ARG_00000007 rdf:type owl:Class ;
+            rdfs:subClassOf argo:ARG_00000003 ;
             rdfs:label "conclusion"@en ;
             <http://www.w3.org/2004/02/skos/core#definition> "A sentence content that is affirmed or accepted output of an act of inferring."@en .
 
 
-###  http://www.github/argumentsontology/expression
-:expression rdf:type owl:Class ;
+###  https://ncor-network.org/argo/ARG_00000009  (expression)
+argo:ARG_00000009 rdf:type owl:Class ;
             rdfs:subClassOf <https://www.commoncoreontologies.org/ont00000314> ;
             rdfs:label "expression"@en ;
             <http://www.w3.org/2004/02/skos/core#definition> """A quality consisting of patterns of character shapes given conventional lin-
 guistic meaning."""@en .
 
 
-###  http://www.github/argumentsontology/languageact
-:languageact rdf:type owl:Class ;
+###  https://ncor-network.org/argo/ARG_00000011  (language act)
+argo:ARG_00000011 rdf:type owl:Class ;
              rdfs:subClassOf <https://www.commoncoreontologies.org/ont00000005> ;
              rdfs:comment "Note: Language acts include speech acts and document acts, and are a subclass of the broader class of social acts (see Reinach on social acts)"@en ;
              rdfs:label "language act"@en ;
              <http://www.w3.org/2004/02/skos/core#definition> "A process involving the intentional use of language."@en .
 
 
-###  http://www.github/argumentsontology/premise
-:premise rdf:type owl:Class ;
-         rdfs:subClassOf :sentencecontent ;
+###  https://ncor-network.org/argo/ARG_00000005  (premise)
+argo:ARG_00000005 rdf:type owl:Class ;
+         rdfs:subClassOf argo:ARG_00000003 ;
          rdfs:label "premise"@en ;
          <http://www.w3.org/2004/02/skos/core#definition> "A sentence content that is affirmed input to an act of inferring."@en .
 
 
-###  http://www.github/argumentsontology/sentence
-:sentence rdf:type owl:Class ;
-          rdfs:subClassOf :expression ;
+###  https://ncor-network.org/argo/ARG_00000010  (sentence)
+argo:ARG_00000010 rdf:type owl:Class ;
+          rdfs:subClassOf argo:ARG_00000009 ;
           rdfs:label "sentence"@en ;
           <http://www.w3.org/2004/02/skos/core#definition> "An expression that is usable on its own to express sentence content."@en .
 
 
-###  http://www.github/argumentsontology/sentencecontent
-:sentencecontent rdf:type owl:Class ;
+###  https://ncor-network.org/argo/ARG_00000003  (sentence content)
+argo:ARG_00000003 rdf:type owl:Class ;
                  rdfs:subClassOf <https://www.commoncoreontologies.org/ont00000958> ;
                  rdfs:comment "Editor's note: Logicians usually speak of 'propositions' as reasons, premises, conclusions, and the like. For this purpose, we use the term 'statement' for reasons explained in 'ArgO: an arguments ontology 2018'. However, in an effort to remain open to other logics that have argument parts that do not consist solely of propositions, we use the term 'sentence content' as our broader category, which is designed also to represent the content of meaningful sentences that do not express propositions, such as imperatives and interrogatives. The definition is also designed to leave open whether or not a sentence content is conveyed in a form other than a sentence in a language, for instance, a stop sign."@en ;
                  rdfs:label "sentence content"@en ;
@@ -360,9 +358,9 @@ guistic meaning."""@en .
                                                                "\"The man walked into the bar.\""@en .
 
 
-###  http://www.github/argumentsontology/statement
-:statement rdf:type owl:Class ;
-           rdfs:subClassOf :sentencecontent ;
+###  https://ncor-network.org/argo/ARG_00000004  (statement)
+argo:ARG_00000004 rdf:type owl:Class ;
+           rdfs:subClassOf argo:ARG_00000003 ;
            rdfs:comment "Note: 'Statement' is similar to what logicians often call 'propositions'; however, it is important to point out that, like all generically dependent continuants (GDCs) in Basic Formal Ontology, it is given quite a distinct account of grounding, which distinguishes it from common conceptions of propositions as Platonic, \"abstract\", or ungrounded entities. Statements, by contract, like all GDCs, will exist only so long as there is at least one bearer of them in existence."@en ;
            rdfs:label "statement"@en ;
            <http://www.w3.org/2004/02/skos/core#definition> "A sentence content that is the meaning of a declarative sentence in a language."@en ;
@@ -370,16 +368,16 @@ guistic meaning."""@en .
                                                          "\"The present king of France is bald.\""@en .
 
 
-###  http://www.github/argumentsontology/subconclusion
-:subconclusion rdf:type owl:Class ;
-               rdfs:subClassOf :sentencecontent ;
+###  https://ncor-network.org/argo/ARG_00000008  (subconclusion)
+argo:ARG_00000008 rdf:type owl:Class ;
+               rdfs:subClassOf argo:ARG_00000003 ;
                rdfs:label "subconclusion"@en ;
                <http://www.w3.org/2004/02/skos/core#definition> "A sentence content that is affirmed or accepted input to and output of distinct acts of inferring in distinct arguments that are proper continuant parts of a complex argument."@en .
 
 
-###  http://www.github/argumentsontology/supposition
-:supposition rdf:type owl:Class ;
-             rdfs:subClassOf :sentencecontent ;
+###  https://ncor-network.org/argo/ARG_00000006  (supposition)
+argo:ARG_00000006 rdf:type owl:Class ;
+             rdfs:subClassOf argo:ARG_00000003 ;
              rdfs:label "supposition"@en ;
              <http://www.w3.org/2004/02/skos/core#definition> "A sentence content that is accepted input to an act of inferring."@en .
 
@@ -389,11 +387,11 @@ guistic meaning."""@en .
 #################################################################
 
 [ rdf:type owl:AllDisjointClasses ;
-  owl:members ( :actofaccepting
-                :actofaffirming
-                :actofarguing
-                :actofargumentcreation
-                :actofinferring
+  owl:members ( argo:ARG_00000012
+                argo:ARG_00000013
+                argo:ARG_00000016
+                argo:ARG_00000015
+                argo:ARG_00000014
               )
 ] .
 

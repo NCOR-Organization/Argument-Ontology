@@ -1,19 +1,19 @@
 # The structural relations remain continuant part relations in both directions.
-PREFIX argo: <http://www.github/argumentsontology/>
+PREFIX argo: <https://ncor-network.org/argo/>
 PREFIX bfo: <http://purl.obolibrary.org/obo/>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 SELECT ?property ?parent WHERE {
   VALUES (?property ?parent) {
-    (argo:hasConclusion bfo:BFO_0000178)
-    (argo:hasPremise bfo:BFO_0000178)
-    (argo:hasSupposition bfo:BFO_0000178)
-    (argo:hasSubconclusion bfo:BFO_0000178)
-    (argo:hasProperContinuantPart bfo:BFO_0000178)
-    (argo:conclusionIn bfo:BFO_0000176)
-    (argo:premiseIn bfo:BFO_0000176)
-    (argo:suppositionIn bfo:BFO_0000176)
-    (argo:subconclusionIn bfo:BFO_0000176)
-    (argo:properContinuantPartOf bfo:BFO_0000176)
+    (argo:ARG_00000021 bfo:BFO_0000178) # has conclusion
+    (argo:ARG_00000017 bfo:BFO_0000178) # has premise
+    (argo:ARG_00000019 bfo:BFO_0000178) # has supposition
+    (argo:ARG_00000023 bfo:BFO_0000178) # has subconclusion
+    (argo:ARG_00000025 bfo:BFO_0000178) # has proper continuant part
+    (argo:ARG_00000022 bfo:BFO_0000176) # conclusion in
+    (argo:ARG_00000018 bfo:BFO_0000176) # premise in
+    (argo:ARG_00000020 bfo:BFO_0000176) # supposition in
+    (argo:ARG_00000024 bfo:BFO_0000176) # subconclusion in
+    (argo:ARG_00000026 bfo:BFO_0000176) # proper continuant part of
   }
   FILTER NOT EXISTS { ?property rdfs:subPropertyOf ?parent }
 }
