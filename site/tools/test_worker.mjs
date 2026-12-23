@@ -88,6 +88,35 @@ for (const key of ['font-src', 'img-src']) assert.deepEqual(rules.get(key), ['da
 const markup = doc.replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '');
 const anchors = [...markup.matchAll(/\sid\s*=\s*["'](ARG_[0-9]{8})["']/gi)].map(match => match[1]);
 assert.deepEqual(anchors.sort(), [...ids].sort(), 'Missing, duplicate or extra term anchors');
+for (const [, key] of markup.matchAll(/\shref\s*=\s*["']#(ARG_[^"']*)["']/gi)) {
+  assert(anchors.includes(key), 'Broken ARGO term link: ' + key);
+}
+
+assert.match(markup, /<section\b[^>]*\sid\s*=\s*["']displays["']/i, 'Missing argument displays section');
+const expected = Array.from({length: 10}, (_, i) => 'figure-' + (i + 1));
+const figurePattern = /<figure\b([^>]*)>([\s\S]*?)<\/figure\s*>/gi;
+const index = markup.replace(figurePattern, '');
+const links = new Set([...index.matchAll(/<a\b[^>]*\shref\s*=\s*["']#(figure-\d+)["']/gi)].map(m => m[1]));
+const figures = [...markup.matchAll(figurePattern)];
+const names = figures.map(([, attrs]) => attrs.match(/\sid\s*=\s*["']([^"']+)["']/i)?.[1]);
+assert.deepEqual([...names].sort(), expected.sort(), 'Missing, duplicate or extra argument displays');
+function hasText(content, tag, key) {
+  const text = content.match(new RegExp('<' + tag + '\\b[^>]*>([\\s\\S]*?)</' + tag + '\\s*>', 'i'))?.[1];
+  assert(text?.replace(/<[^>]*>/g, '').trim(), key + ' needs a nonempty ' + tag);
+}
+for (const [i, [, , content]] of figures.entries()) {
+  const key = names[i];
+  assert(links.has(key), 'Missing index link to ' + key);
+  hasText(content, 'figcaption', key);
+  const diagrams = [...content.matchAll(/<svg\b([^>]*)>([\s\S]*?)<\/svg\s*>/gi)]
+    .filter(([, attrs]) => !/\saria-hidden\s*=\s*["']true["']/i.test(attrs));
+  assert(diagrams.length === 1 || diagrams.length === 2, key + ' needs one or two SVG diagrams');
+  for (const [, attrs, svg] of diagrams) {
+    assert.match(attrs, /\srole\s*=\s*["']img["']/i, key + ' needs an SVG image role');
+    hasText(svg, 'title', key);
+    hasText(svg, 'desc', key);
+  }
+}
 
 const formats = [
   [null, turtle], ['*/*', turtle], ['text/*', turtle], ['application/*', rdf],

@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 from rdflib import Graph, URIRef, Namespace
 from rdflib.namespace import RDF
+from displays import gallery
 from vocabulary import vocabulary, EXTERNAL_LABELS
 
 REPO = "https://github.com/NCOR-Organization/Argument-Ontology"
@@ -93,8 +94,9 @@ def render_page(root: Path, revision: str) -> str:
     entries, articles = zip(*(term_markup(t, labels) for t in records))
     example = validate_example(site, {x["id"] for x in records})
     values = {
-        "CSS": read("style.css"),
-        "SCRIPT": read("explore.js"),
+        "DISPLAYS": gallery(labels),
+        "CSS": read("style.css") + "\n" + read("displays.css"),
+        "SCRIPT": read("explore.js") + "\n" + read("displays.js"),
         "TERMS": "\n".join(entries), "ARTICLES": "\n".join(articles), "COUNT": str(len(records)),
         "EXAMPLE": h(example), "PORTRAIT": data("philosopher.webp", "image/webp"),
         "SERIF": data("newsreader.woff2", "font/woff2"), "ITALIC": data("newsreader-italic.woff2", "font/woff2"),

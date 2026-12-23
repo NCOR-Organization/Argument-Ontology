@@ -7,6 +7,7 @@ The [public page](https://ncor-network.org/argo/) and the RDF responses share a 
 | File | Purpose |
 | --- | --- |
 | [page.html](page.html), [style.css](style.css), [explore.js](explore.js) | Page template, layout, term filtering, linked definitions and clipboard controls |
+| [tools/displays.py](tools/displays.py), [displays.css](displays.css), [displays.js](displays.js) | Figure data, SVG rendering, navigation, sharing and SVG downloads |
 | [socrates.ttl](socrates.ttl) | Worked example used by the diagram and the Turtle view |
 | [tools/vocabulary.py](tools/vocabulary.py) | Match the [registry](../Identifiers/registry.csv) to the [OWL file](../Ontology/argo.ttl) |
 | [tools/render_page.py](tools/render_page.py) | Embed the terms, example, scripts, styling, illustration and fonts in one HTML file |
@@ -14,6 +15,17 @@ The [public page](https://ncor-network.org/argo/) and the RDF responses share a 
 | [tools/test_worker.mjs](tools/test_worker.mjs) | Exercise the Worker locally with browser and RDF client requests |
 
 Edit the ontology and registry to correct a term. The page displays direct named parents, domains and ranges when present. It also follows inverse statements in both directions. It does not display every OWL restriction. An absent definition stays absent. If a change adds an external parent, verify its label against the pinned imports and update the external label table in the vocabulary script.
+
+## Argument displays
+
+The ten displays adapt figures 1–10 in John Beverley et al., *ARGO: A Reference Ontology for Arguments* (2026 manuscript). The drawings, captions and short illustrations are teaching aids. Each figure has a stable fragment from `#figure-1` to `#figure-10`. All figures remain available in print and without JavaScript. On small screens the page uses a second SVG layout. The download always uses the full-width drawing.
+
+- Figures 1–2 use the six numbered lines in the drawings on page 17. The arrows change with the grouping. Figure 3 uses arrows for parthood.
+- Figures 4–6 separate the contents of an argument from the processes that create it. Input and output describe the inference in the example. Figure 6 uses the Prado in place of the isolated reference to El Paso in the manuscript to maintain continuity with the other displays.
+- Figure 7 shows the intervening CCO Act in the current hierarchy. It uses the preferred label “act of accepting” and gives the alternative “act of supposing” in the caption.
+- Figures 8–9 compare targets of opposition. The Madrid and ticket examples illustrate the abstract diagrams. Figure 10 treats broader opposition as questions for review. The current OWL axioms do not propagate the tag to every larger pair.
+
+When editing captions, enclose an exact ARGO label in square brackets to link it to the vocabulary. A missing label stops the build. Check both layouts, the figure links, the browser Back button, SVG downloads and the numbered lines in figures 4–6.
 
 ## Test and preview
 

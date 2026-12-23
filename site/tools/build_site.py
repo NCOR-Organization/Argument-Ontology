@@ -114,6 +114,10 @@ class PageMarkers(HTMLParser):
     def __init__(self):
         super().__init__()
         self.sections = set()
+        self.figure = None
+        self.figures = []
+        self.diagrams = set()
+        self.figure_links = set()
         self.articles = []
         self.entries = []
         self.links = set()
@@ -125,6 +129,11 @@ class PageMarkers(HTMLParser):
         key = values.get("id", "")
         if tag == "section":
             self.sections.add(key)
+        if tag == "figure":
+            self.figure = key
+            self.figures.append(key)
+        if tag == "svg" and self.figure and values.get("role") == "img":
+            self.diagrams.add(self.figure)
         if tag == "article" and key.startswith("ARG_"):
             self.articles.append(key)
         if tag == "code" and key.startswith("url-ARG_"):
@@ -132,6 +141,8 @@ class PageMarkers(HTMLParser):
         if tag == "a":
             href = values.get("href", "")
             self.links.add(href)
+            if self.figure is None and href.startswith("#figure-"):
+                self.figure_links.add(href[1:])
             if "entry" in values.get("class", "").split():
                 self.entries.append(href)
 
@@ -140,6 +151,8 @@ class PageMarkers(HTMLParser):
             self.iris.append((self.code, data.strip()))
 
     def handle_endtag(self, tag):
+        if tag == "figure":
+            self.figure = None
         if tag == "code":
             self.code = None
 
@@ -149,9 +162,15 @@ def check_page(data, url, ids, revision, page):
     markers = PageMarkers()
     markers.feed(text)
     markers.close()
-    require({"overview", "vocabulary", "example", "resources"} <= markers.sections,
+    require({"overview", "vocabulary", "example", "displays", "resources"} <= markers.sections,
             "Missing ARGO sections at " + url)
+    figures = {f"figure-{i}" for i in range(1, 11)}
+    require(sorted(markers.figures) == sorted(figures) and markers.diagrams == figures,
+            "Missing or incorrect argument displays at " + url)
+    require(figures <= markers.figure_links, "Incomplete argument display index at " + url)
     require(sorted(markers.articles) == sorted(ids), "Incorrect article anchors at " + url)
+    require(all(href[1:] in ids for href in markers.links if href.startswith("#ARG_")),
+            "Broken ARGO term link at " + url)
     require(sorted(markers.entries) == sorted("#" + key for key in ids),
             "Incorrect vocabulary links at " + url)
     require(all(BASE + name in markers.links for name in ["argo.ttl", "argo.rdf", "registry.csv"]),
