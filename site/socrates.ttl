@@ -1,0 +1,14 @@
+@prefix argo: <https://ncor-network.org/argo/> .
+@prefix ex: <https://example.org/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:argument a argo:ARG_00000001 ;
+  argo:ARG_00000017 ex:p1, ex:p2 ;
+  argo:ARG_00000021 ex:c .
+
+ex:p1 a argo:ARG_00000005 ;
+  rdfs:label "All men are mortal."@en .
+ex:p2 a argo:ARG_00000005 ;
+  rdfs:label "Socrates is a man."@en .
+ex:c a argo:ARG_00000007 ;
+  rdfs:label "Socrates is mortal."@en .
