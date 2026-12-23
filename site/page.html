@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARGO · Argument Ontology</title>
+<meta name="description" content="Explore the Argument Ontology, look up its classes and relations, and download ARGO for use with Basic Formal Ontology and Common Core Ontologies.">
+<link rel="canonical" href="https://ncor-network.org/argo/">
+<link rel="alternate" type="text/turtle" href="https://ncor-network.org/argo/argo.ttl">
+<link rel="alternate" type="application/rdf+xml" href="https://ncor-network.org/argo/argo.rdf">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='none' stroke='%232650b1' stroke-width='3' d='M20 5 4 34H36Z'/%3E%3Cg fill='%232650b1'%3E%3Ccircle cx='20' cy='6' r='5'/%3E%3Ccircle cx='5' cy='34' r='5'/%3E%3Ccircle cx='35' cy='34' r='5'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+@@CSS@@
+</style>
+</head>
+<body>
+<a class="skip" href="#vocabulary">Skip to vocabulary</a>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="mark" viewBox="0 0 44 42">
+ <path d="M22 6 6 35h32ZM6 35 31 22M13 22l25 13" stroke="currentColor" fill="none" stroke-width="2"/>
+ <g fill="currentColor"><circle cx="22" cy="6" r="5"/><circle cx="6" cy="35" r="5"/><circle cx="38" cy="35" r="5"/><circle cx="13" cy="22" r="3"/><circle cx="31" cy="22" r="3"/></g>
+</symbol>
+<symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.17c-3.23.7-3.91-1.38-3.91-1.38-.52-1.34-1.29-1.7-1.29-1.7-1.06-.71.08-.7.08-.7 1.17.08 1.78 1.19 1.78 1.19 1.04 1.78 2.72 1.26 3.38.97.11-.75.41-1.26.74-1.55-2.58-.3-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.2-3.12-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.2 1.19a11.15 11.15 0 0 1 5.81 0c2.22-1.5 3.19-1.19 3.19-1.19.63 1.6.24 2.78.12 3.07.74.82 1.19 1.85 1.19 3.12 0 4.45-2.72 5.43-5.31 5.72.42.36.79 1.07.79 2.16v3.2c0 .32.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6C8 3.5 6 3.5 2 4.2v15c4-.8 6-.8 10 1.1 4-1.9 6-1.9 10-1.1v-15C18 3.5 16 3.5 12 6Zm0 0v14"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3.5 16v3a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-3"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10.3" cy="10.3" r="7"/><path d="m16 16 5 5"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1"/></symbol>
+<symbol id="class" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 20V12m-9-5 9 5 9-5"/></symbol>
+<symbol id="object" viewBox="0 0 24 24"><path d="m9 15 6-6m-5.4-.5 3.8-3.8a4.2 4.2 0 0 1 6 6l-3.8 3.8M8.4 9.4l-3.8 3.8a4.2 4.2 0 0 0 6 6l3.8-3.8"/></symbol>
+<symbol id="annotation" viewBox="0 0 24 24"><path d="M3 4h18v12H9l-6 5zm4 4h10M7 12h6"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+</svg>
+<header class="mast">
+ <div class="wrap bar">
+  <a class="brand" href="#overview" aria-label="ARGO home"><svg aria-hidden="true"><use href="#mark"/></svg>ARGO</a>
+  <button type="button" class="toggle js" aria-controls="nav-links" aria-expanded="false" aria-label="Toggle navigation"><svg class="icon"><use href="#menu"/></svg></button>
+  <nav aria-label="Main" id="nav-links">
+   <a href="#overview" aria-current="location">Overview</a>
+   <a href="#vocabulary">Vocabulary</a>
+   <a href="#example">Example</a>
+   <a href="#resources">Resources</a>
+   <a href="@@REPO@@" class="git"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+  </nav>
+ </div>
+</header>
+<main>
+<section id="overview" aria-labelledby="intro">
+ <div class="wrap hero">
+  <div class="lead">
+   <a href="https://ncor-network.org/" class="eyebrow">NCOR Network</a>
+   <h1 id="intro">Argument<br><em>Ontology</em></h1>
+   <p>ARGO is an OWL ontology for representing arguments, their premises and conclusions, and the acts of reasoning that connect them.</p>
+   <div class="actions">
+    <a class="button primary" href="#vocabulary"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>Explore vocabulary</a>
+    <a class="button" href="#resources"><svg class="icon" aria-hidden="true"><use href="#download"/></svg>Download</a>
+   </div>
+  </div>
+  <div class="art" aria-hidden="true">
+   <svg viewBox="0 0 600 520" class="field">
+    <defs>
+     <pattern id="stip" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r=".96" fill="#173e88" opacity=".23"/></pattern>
+     <linearGradient id="disk" x1="0" x2="0.72" y1="0" y2="1"><stop stop-color="#e7effe"/><stop offset="1" stop-color="#c4dafb"/></linearGradient>
+    </defs>
+    <path d="M20 112H588V432H20z" fill="url(#stip)" opacity=".65"/>
+    <circle cx="305" cy="259" r="199" fill="url(#disk)"/>
+    <g fill="none" stroke="#6c90d1">
+     <circle cx="305" cy="259" r="224" stroke-dasharray="2 5"/>
+     <circle cx="305" cy="259" r="236" opacity=".48"/>
+     <path d="M12 260h578M306 8v500M63 376 146 101l309-39 89 232-158 158-323-76Z" opacity=".6"/>
+     <path d="m146 101 398 193M63 376 455 62m-309 39 240 351" stroke-width="1.2"/>
+     <ellipse cx="305" cy="259" rx="294" ry="96" transform="rotate(-25 305 259)" stroke-width="1.3" stroke="#4e74b9"/>
+    </g>
+    <g fill="#255ac2"><circle cx="146" cy="101" r="7"/><circle cx="63" cy="376" r="6"/><circle cx="544" cy="294" r="7"/><circle cx="455" cy="62" r="5"/><circle cx="81" cy="260" r="4"/><circle cx="508" cy="165" r="4"/></g>
+    <g fill="none" stroke="#376cca"><circle cx="146" cy="101" r="12"/><circle cx="544" cy="294" r="12"/></g>
+   </svg>
+   <img alt="" src="@@PORTRAIT@@" width="1280" height="1254" fetchpriority="high">
+   <svg viewBox="0 0 600 520" class="orbit">
+    <path d="M38.546 383.250A294 96 -25 0 0 571.454 134.750" fill="none" stroke="#4171c2" stroke-width="1.4" opacity=".95"/>
+    <g fill="#2857ba" stroke="#f7faff" stroke-width="2"><circle cx="200.514" cy="398.070" r="6"/><circle cx="470.655" cy="274.158" r="6"/></g>
+   </svg>
+  </div>
+ </div>
+</section>
+<section id="vocabulary" aria-labelledby="vtitle" class="wrap section">
+ <div class="vhead">
+  <div class="section-title"><h2 id="vtitle">Vocabulary</h2><span id="count" aria-live="polite">@@COUNT@@ terms</span></div>
+  <div class="controls js">
+   <label class="query"><svg class="icon" aria-hidden="true"><use href="#search"/></svg><input type="search" id="filter" placeholder="Search terms or identifiers" aria-label="Search terms or identifiers" autocomplete="off" spellcheck="false"></label>
+   <label class="category"><select id="kind" aria-label="Filter by term type"><option value="all">All types</option><option value="class">Classes</option><option value="object">Object properties</option><option value="annotation">Annotations</option></select><svg class="icon" aria-hidden="true"><use href="#chevron"/></svg></label>
+  </div>
+ </div>
+ <div class="explorer">
+  <div class="list js"><div id="terms" aria-label="Matching terms" role="navigation">@@TERMS@@</div></div>
+  <div class="reader">
+   <div id="none" hidden><h3>No matching terms</h3><p>Try a shorter name or change the type filter.</p><button type="button" class="button" id="reset">Clear filters</button></div>
+   @@ARTICLES@@
+  </div>
+ </div>
+</section>
+<section id="example" aria-labelledby="example-title">
+ <div class="wrap section sample">
+  <div class="example-text">
+   <div class="eyebrow">Worked example</div>
+   <h2 id="example-title">An argument <br>in <em>context</em></h2>
+   <p>The familiar argument about Socrates has two <a href="#ARG_00000005">premises</a> and one <a href="#ARG_00000007">conclusion</a>. ARGO represents each as a distinct piece of sentence content.</p>
+   <p>The <a href="#ARG_00000001">argument</a> is an information content entity. The <a href="#ARG_00000015">act of creating it</a> is a process.</p>
+   <div class="switch js" role="group" aria-label="Example format"><button type="button" aria-pressed="true" data-mode="diagram">Diagram</button><button type="button" aria-pressed="false" data-mode="turtle">Turtle</button></div>
+  </div>
+  <div class="illustration">
+   <div id="diagram">
+    <div class="premises"><div><span>Premise</span>All men are mortal.</div><div><span>Premise</span>Socrates is a man.</div></div>
+    <svg viewBox="0 0 400 56" preserveAspectRatio="none" aria-hidden="true"><path d="M98 0v18q0 10 10 10h184q10 0 10-10V0M200 28v28" stroke="currentColor" fill="none" stroke-width="1.5"/></svg>
+    <div class="conclusion"><span>Conclusion</span>Socrates is mortal.</div>
+   </div>
+   <div id="turtle"><div class="codebar"><span>Socrates · Turtle</span><button class="copy js" type="button" data-source="example-code" aria-label="Copy example Turtle"><svg class="icon"><use href="#copy"/></svg>Copy</button></div><pre tabindex="0" id="example-code">@@EXAMPLE@@</pre></div>
+  </div>
+ </div>
+</section>
+<section id="resources" aria-labelledby="resources-title" class="wrap section downloads">
+ <div>
+  <h2 id="resources-title">Resources</h2>
+  <p>ARGO imports Basic Formal Ontology and the Event Ontology from <a href="https://github.com/CommonCoreOntology/CommonCoreOntologies/releases/tag/v2.2">Common Core Ontologies 2.2</a>.</p>
+  <p>For reproducible imports, clone the <a href="@@REPO@@">repository</a> and run this command from its root.</p>
+  <div class="cmd"><code id="import-cmd">python3 Tests/check.py --imports-only</code><button class="copy js" type="button" data-source="import-cmd" aria-label="Copy import command"><svg class="icon"><use href="#copy"/></svg></button></div>
+  <p class="note">Open <code>Ontology/argo.ttl</code> with the adjacent XML catalog. See the <a href="@@GUIDE@@">usage guide</a> for tests and migration instructions.</p>
+ </div>
+ <div class="resource-list">
+  <h3>Download files</h3>
+  <a download="argo.ttl" href="https://ncor-network.org/argo/argo.ttl"><svg class="icon"><use href="#download"/></svg>Ontology <span>Turtle</span></a>
+  <a download="argo.rdf" href="https://ncor-network.org/argo/argo.rdf"><svg class="icon"><use href="#download"/></svg>Ontology <span>RDF/XML</span></a>
+  <a download="registry.csv" href="https://ncor-network.org/argo/registry.csv"><svg class="icon"><use href="#download"/></svg>Identifier registry <span>CSV</span></a>
+  <a download="argoTestCase.ttl" href="https://raw.githubusercontent.com/NCOR-Organization/Argument-Ontology/@@SHA@@/Tests/argoTestCase.ttl"><svg class="icon"><use href="#download"/></svg>Example data <span>Turtle</span></a>
+ </div>
+</section>
+</main>
+<footer><div class="wrap">
+ <div class="footline"><a class="brand" href="#overview"><svg aria-hidden="true"><use href="#mark"/></svg>ARGO</a><a href="https://ncor-network.org/">NCOR Network</a><a href="https://github.com/CommonCoreOntology/CommonCoreOntologies/issues/990">CCO review #990</a><a href="@@REPO@@/blob/@@SHA@@/LICENSE">CC BY 4.0</a></div>
+ <div class="meta"><span>Argument Ontology · Development version</span><a href="@@REPO@@/commit/@@SHA@@">Source revision <code>@@SHORT@@</code></a></div>
+</div></footer>
+<div id="toast" role="status"></div>
+<script>
+@@SCRIPT@@
+</script>
+</body>
+</html>
