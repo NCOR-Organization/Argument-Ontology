@@ -1,0 +1,40 @@
+kind,label,legacy_iri,ncor_iri
+Class,argument,http://www.github/argumentsontology/argument,https://ncor-network.org/argo/ARG_00000001
+Class,complex argument,http://www.github/argumentsontology#complexargument,https://ncor-network.org/argo/ARG_00000002
+Class,sentence content,http://www.github/argumentsontology/sentencecontent,https://ncor-network.org/argo/ARG_00000003
+Class,statement,http://www.github/argumentsontology/statement,https://ncor-network.org/argo/ARG_00000004
+Class,premise,http://www.github/argumentsontology/premise,https://ncor-network.org/argo/ARG_00000005
+Class,supposition,http://www.github/argumentsontology/supposition,https://ncor-network.org/argo/ARG_00000006
+Class,conclusion,http://www.github/argumentsontology/conclusion,https://ncor-network.org/argo/ARG_00000007
+Class,subconclusion,http://www.github/argumentsontology/subconclusion,https://ncor-network.org/argo/ARG_00000008
+Class,expression,http://www.github/argumentsontology/expression,https://ncor-network.org/argo/ARG_00000009
+Class,sentence,http://www.github/argumentsontology/sentence,https://ncor-network.org/argo/ARG_00000010
+Class,language act,http://www.github/argumentsontology/languageact,https://ncor-network.org/argo/ARG_00000011
+Class,act of accepting,http://www.github/argumentsontology/actofaccepting,https://ncor-network.org/argo/ARG_00000012
+Class,act of affirming,http://www.github/argumentsontology/actofaffirming,https://ncor-network.org/argo/ARG_00000013
+Class,act of inferring,http://www.github/argumentsontology/actofinferring,https://ncor-network.org/argo/ARG_00000014
+Class,act of argument creation,http://www.github/argumentsontology/actofargumentcreation,https://ncor-network.org/argo/ARG_00000015
+Class,act of arguing,http://www.github/argumentsontology/actofarguing,https://ncor-network.org/argo/ARG_00000016
+ObjectProperty,has premise,http://www.github/argumentsontology/hasPremise,https://ncor-network.org/argo/ARG_00000017
+ObjectProperty,premise in,http://www.github/argumentsontology/premiseIn,https://ncor-network.org/argo/ARG_00000018
+ObjectProperty,has supposition,http://www.github/argumentsontology/hasSupposition,https://ncor-network.org/argo/ARG_00000019
+ObjectProperty,supposition in,http://www.github/argumentsontology/suppositionIn,https://ncor-network.org/argo/ARG_00000020
+ObjectProperty,has conclusion,http://www.github/argumentsontology/hasConclusion,https://ncor-network.org/argo/ARG_00000021
+ObjectProperty,conclusion in,http://www.github/argumentsontology/conclusionIn,https://ncor-network.org/argo/ARG_00000022
+ObjectProperty,has subconclusion,http://www.github/argumentsontology/hasSubconclusion,https://ncor-network.org/argo/ARG_00000023
+ObjectProperty,subconclusion in,http://www.github/argumentsontology/subconclusionIn,https://ncor-network.org/argo/ARG_00000024
+ObjectProperty,has proper continuant part,http://www.github/argumentsontology/hasProperContinuantPart,https://ncor-network.org/argo/ARG_00000025
+ObjectProperty,proper continuant part of,http://www.github/argumentsontology/properContinuantPartOf,https://ncor-network.org/argo/ARG_00000026
+ObjectProperty,creates,http://www.github/argumentsontology/creates,https://ncor-network.org/argo/ARG_00000027
+ObjectProperty,is created by,http://www.github/argumentsontology/iscreatedby,https://ncor-network.org/argo/ARG_00000028
+ObjectProperty,supports,http://www.github/argumentsontology/supports,https://ncor-network.org/argo/ARG_00000029
+ObjectProperty,is supported by,http://www.github/argumentsontology/isSupportedBy,https://ncor-network.org/argo/ARG_00000030
+ObjectProperty,opposes,http://www.github/argumentsontology/opposes,https://ncor-network.org/argo/ARG_00000031
+ObjectProperty,is opposed by,http://www.github/argumentsontology/isOpposedBy,https://ncor-network.org/argo/ARG_00000032
+ObjectProperty,contradicts,http://www.github/argumentsontology/contradicts,https://ncor-network.org/argo/ARG_00000033
+ObjectProperty,is contradicted by,http://www.github/argumentsontology/isContradictedBy,https://ncor-network.org/argo/ARG_00000034
+ObjectProperty,negates,http://www.github/argumentsontology/negates,https://ncor-network.org/argo/ARG_00000035
+ObjectProperty,is negated by,http://www.github/argumentsontology/isNegatedBy,https://ncor-network.org/argo/ARG_00000036
+ObjectProperty,undermines,http://www.github/argumentsontology/undermines,https://ncor-network.org/argo/ARG_00000037
+ObjectProperty,is undermined by,http://www.github/argumentsontology/isUnderminedBy,https://ncor-network.org/argo/ARG_00000038
+AnnotationProperty,,http://www.github/argumentsontology/example,https://ncor-network.org/argo/ARG_00000039

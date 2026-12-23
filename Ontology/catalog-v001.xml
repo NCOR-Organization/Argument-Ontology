@@ -12,4 +12,6 @@
     <uri name="https://www.commoncoreontologies.org/2026-08-13/ExtendedRelationOntology" uri="imports/cco-2.2/ExtendedRelationOntology.ttl"/>
     <uri name="http://purl.obolibrary.org/obo/bfo.owl" uri="imports/cco-2.2/bfo-core.ttl"/>
     <uri name="http://purl.obolibrary.org/obo/bfo/2020/bfo-core.ttl" uri="imports/cco-2.2/bfo-core.ttl"/>
+    <uri name="https://ncor-network.org/argo/" uri="argo.ttl"/>
+    <uri name="http://www.github/argumentsontology/" uri="legacy.ttl"/>
 </catalog>

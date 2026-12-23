@@ -1,11 +1,13 @@
 # The inverse relation must allow the same conclusion in different arguments.
-PREFIX argo: <http://www.github/argumentsontology/>
+# ARG_00000021 = has conclusion
+# ARG_00000022 = conclusion in
+PREFIX argo: <https://ncor-network.org/argo/>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 SELECT ?property WHERE {
-  VALUES ?property { argo:conclusionIn }
+  VALUES ?property { argo:ARG_00000022 }
   FILTER (
-    NOT EXISTS { ?property a owl:ObjectProperty ; (owl:inverseOf|^owl:inverseOf) argo:hasConclusion }
+    NOT EXISTS { ?property a owl:ObjectProperty ; (owl:inverseOf|^owl:inverseOf) argo:ARG_00000021 }
     || EXISTS { ?property a owl:FunctionalProperty }
-    || EXISTS { argo:hasConclusion a owl:InverseFunctionalProperty }
+    || EXISTS { argo:ARG_00000021 a owl:InverseFunctionalProperty }
   )
 }

@@ -1,0 +1,124 @@
+@prefix argo: <https://ncor-network.org/argo/> .
+@prefix old: <http://www.github/argumentsontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Select this file instead of the previous ontology for applications using the old vocabulary.
+old: a owl:Ontology ;
+    owl:imports argo: .
+
+old:argument a owl:Class ;
+    owl:equivalentClass argo:ARG_00000001 .
+
+<http://www.github/argumentsontology#complexargument> a owl:Class ;
+    owl:equivalentClass argo:ARG_00000002 .
+
+old:sentencecontent a owl:Class ;
+    owl:equivalentClass argo:ARG_00000003 .
+
+old:statement a owl:Class ;
+    owl:equivalentClass argo:ARG_00000004 .
+
+old:premise a owl:Class ;
+    owl:equivalentClass argo:ARG_00000005 .
+
+old:supposition a owl:Class ;
+    owl:equivalentClass argo:ARG_00000006 .
+
+old:conclusion a owl:Class ;
+    owl:equivalentClass argo:ARG_00000007 .
+
+old:subconclusion a owl:Class ;
+    owl:equivalentClass argo:ARG_00000008 .
+
+old:expression a owl:Class ;
+    owl:equivalentClass argo:ARG_00000009 .
+
+old:sentence a owl:Class ;
+    owl:equivalentClass argo:ARG_00000010 .
+
+old:languageact a owl:Class ;
+    owl:equivalentClass argo:ARG_00000011 .
+
+old:actofaccepting a owl:Class ;
+    owl:equivalentClass argo:ARG_00000012 .
+
+old:actofaffirming a owl:Class ;
+    owl:equivalentClass argo:ARG_00000013 .
+
+old:actofinferring a owl:Class ;
+    owl:equivalentClass argo:ARG_00000014 .
+
+old:actofargumentcreation a owl:Class ;
+    owl:equivalentClass argo:ARG_00000015 .
+
+old:actofarguing a owl:Class ;
+    owl:equivalentClass argo:ARG_00000016 .
+
+old:hasPremise a owl:ObjectProperty ;
+    owl:equivalentProperty argo:ARG_00000017 .
+
+old:premiseIn a owl:ObjectProperty ;
+    owl:equivalentProperty argo:ARG_00000018 .
+
+old:hasSupposition a owl:ObjectProperty ;
+    owl:equivalentProperty argo:ARG_00000019 .
+
+old:suppositionIn a owl:ObjectProperty ;
+    owl:equivalentProperty argo:ARG_00000020 .
+
+old:hasConclusion a owl:ObjectProperty ;
+    owl:equivalentProperty argo:ARG_00000021 .
+
+old:conclusionIn a owl:ObjectProperty ;
+    owl:equivalentProperty argo:ARG_00000022 .
+
+old:hasSubconclusion a owl:ObjectProperty ;
+    owl:equivalentProperty argo:ARG_00000023 .
+
+old:subconclusionIn a owl:ObjectProperty ;
+    owl:equivalentProperty argo:ARG_00000024 .
+
+old:hasProperContinuantPart a owl:ObjectProperty ;
+    owl:equivalentProperty argo:ARG_00000025 .
+
+old:properContinuantPartOf a owl:ObjectProperty ;
+    owl:equivalentProperty argo:ARG_00000026 .
+
+old:creates a owl:ObjectProperty ;
+    owl:equivalentProperty argo:ARG_00000027 .
+
+old:iscreatedby a owl:ObjectProperty ;
+    owl:equivalentProperty argo:ARG_00000028 .
+
+old:supports a owl:ObjectProperty ;
+    owl:equivalentProperty argo:ARG_00000029 .
+
+old:isSupportedBy a owl:ObjectProperty ;
+    owl:equivalentProperty argo:ARG_00000030 .
+
+old:opposes a owl:ObjectProperty ;
+    owl:equivalentProperty argo:ARG_00000031 .
+
+old:isOpposedBy a owl:ObjectProperty ;
+    owl:equivalentProperty argo:ARG_00000032 .
+
+old:contradicts a owl:ObjectProperty ;
+    owl:equivalentProperty argo:ARG_00000033 .
+
+old:isContradictedBy a owl:ObjectProperty ;
+    owl:equivalentProperty argo:ARG_00000034 .
+
+old:negates a owl:ObjectProperty ;
+    owl:equivalentProperty argo:ARG_00000035 .
+
+old:isNegatedBy a owl:ObjectProperty ;
+    owl:equivalentProperty argo:ARG_00000036 .
+
+old:undermines a owl:ObjectProperty ;
+    owl:equivalentProperty argo:ARG_00000037 .
+
+old:isUnderminedBy a owl:ObjectProperty ;
+    owl:equivalentProperty argo:ARG_00000038 .
+
+# Rewrite the unused annotation predicate from the registry when migrating RDF.
+old:example a owl:AnnotationProperty .
