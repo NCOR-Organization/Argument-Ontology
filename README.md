@@ -97,4 +97,7 @@ For later runs without network access, use `python3 Tests/check.py --offline`.
 The tests concern the OWL files. The first-order materials have a separate scope.
 
 ## License
-The documents contained in this repository are licensed under the terms of the Creative Commons Attribution 4.0 International (CC BY 4.0) license.
+
+The ARGO ontology and other ARGO documents in this repository are licensed under
+[Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE).
+Imported ontologies and other third-party materials retain their own license terms.
