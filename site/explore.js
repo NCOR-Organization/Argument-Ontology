@@ -22,11 +22,17 @@
     hideToast = setTimeout(() => { box.textContent = ""; }, 2200);
   }
   async function copy(btn) {
-    const source = byId(btn.dataset.source);
-    const value = source.textContent;
+    const share = btn.id === "copy-plate";
+    const source = share ? null : byId(btn.dataset.source);
+    const value = share ? new URL("#" + byId("plate-picker").value, location.origin === "null"
+      ? location.href : location.origin + location.pathname).href : source.textContent;
     try {
       await navigator.clipboard.writeText(value);
     } catch (_) {
+      if (share) {
+        window.prompt("Copy this figure link", value);
+        return;
+      }
       const selection = window.getSelection();
       const r = document.createRange();
       r.selectNodeContents(source);
@@ -43,7 +49,7 @@
     const use = btn.querySelector("use");
     use.setAttribute("href", "#tick");
     message("Copied to clipboard");
-    setTimeout(() => use.setAttribute("href", "#copy"), 1500);
+    setTimeout(() => use.setAttribute("href", share ? "#object" : "#copy"), 1500);
   }
   function select(id) {
     active = id;
@@ -97,7 +103,7 @@
     const atBottom = window.scrollY + window.innerHeight > document.documentElement.scrollHeight - 3;
     const here = all("main>section").filter(s => s.getBoundingClientRect().top <= top);
     const id = atBottom ? "resources" : here.length ? here[here.length - 1].id : "overview";
-    for (const link of all("nav [href^='#']")) {
+    for (const link of all("nav a[href^='#']")) {
       if (link.hash.slice(1) === id) link.setAttribute("aria-current", "location");
       else link.removeAttribute("aria-current");
     }
@@ -123,7 +129,7 @@
     if (!event.target.closest(".toggle")) menu.setAttribute("aria-expanded", "false");
     if (!el) return;
     if (el === menu) menu.setAttribute("aria-expanded", menu.getAttribute("aria-expanded") === "false" ? "true" : "false");
-    if (el.dataset.source) copy(el);
+    if (el.dataset.source || el.id === "copy-plate") copy(el);
     if (el.dataset.mode) {
       for (const b of all("[data-mode]")) {
         b.setAttribute("aria-pressed", b === el ? "true" : "false");
